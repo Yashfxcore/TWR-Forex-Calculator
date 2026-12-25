@@ -1,80 +1,77 @@
-# Forex Calculator: Lot Size — Forex, Metals & Crypto Position Calculator
+# Forex Calculator – Lot Size by TRADE WITH RONNN
 
-## Description
+Introducing the first official release of **Forex Calculator: Lot Size**, developed by **TRADE WITH RONNN (TWR)**.
 
-**Forex Calculator: Lot Size** is a beginner-friendly web application suite for calculating Forex, Precious Metals, and Cryptocurrency position sizes, Stop Loss (SL), and Take Profit (TP) levels. Built with clean HTML, Tailwind CSS, and vanilla JavaScript using the **Terracotta Desk** design system, it supports both Light and Dark themes and includes:
+Forex Calculator helps Forex, Precious Metals, and Crypto traders calculate accurate position sizes, Stop Loss (SL), and Take Profit (TP) levels in seconds — with 100% offline functionality.
 
-- **Position & Chart Price Calculator:** Calculate lot size from your account balance, select from 26 instruments (Major & Cross Forex pairs, Gold, Silver, Platinum, Palladium, BTC, ETH, SOL, XRP, LTC), and compute exact chart SL/TP prices for Buy or Sell trades.
-- **Auto SL & TP Finder (`auto_sl_tp_calculator/code.html`):** Enter your dollar balance and Entry Price to automatically compute recommended Stop Loss price, Take Profit price, and Lot Size from your Risk % and R:R target.
-- **Calculation Results Breakdown:** Step-by-step plain-English explanation of lot sizing, dollar risk, Risk-to-Reward ratio, and Standard / Mini / Micro lot equivalents.
-- **Trading Risk Calculator:** Size positions dynamically based on your exact **Risk Percentage** (e.g., 1%), **Account Balance**, **Entry Price**, and pip distances, complete with inline input validation and market-variance disclosures.
+## 3 Specialized Calculators in One App
 
----
+**1. Balance-Ratio Calculator**
+- Calculate trade sizes based on your account balance.
+- Uses 0.01 lot per $100 USD-equivalent.
+- Supports Pips-based and Chart Price calculations.
 
-## Installation Instructions
+**2. Risk % Calculator**
+- Calculate lot sizes using your preferred risk percentage (0.1%–100%).
+- Automatic minimum 0.01-lot clamping alerts.
 
-This project is a static HTML/JS application with no build step required.
+**3. Auto SL & TP Finder**
+- Enter your account balance and Entry Price.
+- Automatically calculate recommended SL Price, TP Price, and Lot Size based on your Risk % and Risk-to-Reward target.
 
-1. **Export the Project ZIP:**
-   From the Stitch canvas toolbar, click **Export** (`Cmd/Ctrl+Shift+E`) → **ZIP** to download the complete project folder (`DESIGN.md`, `tailwind.config.js`, `components/`, `screens/`, and `docs/`).
-2. **Extract the Archive:**
-   Unzip the downloaded folder to your local machine using your operating system's extraction tool.
-3. **Run Locally:**
-   Open `index.html`, `trade_with_ronnn/code.html`, or `trading_risk_calculator/code.html` in any modern web browser (Chrome, Safari, Firefox, Edge), or serve the folder with a local static server:
-   ```bash
-   npx serve .
-   ```
-   *(Note: An internet connection is required to load Tailwind CSS and Google Fonts from their CDNs.)*
+## Built for Real Trading
 
----
+- **26 Instruments:** Major and Cross Forex pairs, Gold (XAU/USD), Silver (XAG/USD), Platinum, Palladium, and Crypto (BTC, ETH, SOL, XRP, LTC).
+- **8 Account Currencies:** USD, EUR, GBP, INR, JPY, AUD, CAD, and CHF.
+- **Break-Even (1:1):** Calculate break-even levels.
+- **Split Targets (TP1 / TP2):** Plan partial profit-taking and move SL to Entry.
+- **Visual Price Ruler:** Understand SL ↔ Entry ↔ TP levels and Risk-to-Reward at a glance.
+- **Recent Trade Log:** Save your trading calculations locally.
+- **Dark & Light Mode:** Switch between themes anytime.
+- **100% Offline:** Perform calculations without an internet connection.
 
-## Usage
+## Installation Guide
 
-### Example 1: Forex Position & Chart Price (`EUR/USD`)
-- **Pair:** `EUR/USD`
-- **Account Size:** `$1,000`
-- **Direction:** `Buy` at `1.0850`
-- **Stop Loss / Take Profit:** `50` pips / `100` pips
-- **Output:** `0.10` Standard Lots (`10,000 units`) · SL Price `1.0800` (`$50.00` risk) · TP Price `1.0950` (`$100.00` reward, `1:2.0` R:R)
+### Android – APK Installation
 
-### Example 2: Precious Metals (`XAU/USD` Gold)
-- **Instrument:** `XAU/USD`
-- **Account Size:** `$5,000`
-- **Direction:** `Buy` at `2650.00`
-- **Stop Loss / Take Profit:** `30` pips / `60` pips
-- **Output:** `0.50` Standard Lots (`50 oz`) · SL Price `2647.00` · TP Price `2656.00`
+1. Download `ForexCalculatorLotSize.apk` from the Assets section below.
+2. Open the downloaded APK on your Android device.
+3. Allow installation from this source if prompted.
+4. Tap Install and wait for installation to complete.
+5. Open Forex Calculator and start calculating.
 
-### Example 3: Risk-Percentage Sizing (`Trading Risk Calculator`)
-- **Account Balance:** `$10,000`
-- **Risk Percentage:** `1%` (`$100.00` target risk)
-- **Entry Price:** `1.0850` (`Buy`) · **Stop Loss:** `50` pips · **Take Profit:** `100` pips
-- **Output:** `0.20` Lots (`20,000 units`) · SL Level `1.0800` · TP Level `1.0950`
+### iOS – iPhone & iPad Installation (PWA)
 
-### Uploading to Git (GitHub / GitLab)
-1. Log in to your Git hosting service (GitHub or GitLab) and create a new repository.
-2. Either upload the extracted project files directly through the web interface, or push from your terminal:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: Trade with Ronnn calculator"
-   git branch -M main
-   git remote add origin <your-repository-url>
-   git push -u origin main
-   ```
+iPhone and iPad users can install the application directly through Safari without downloading an IPA file.
 
----
+1. Open the live Forex Calculator website in Safari.
+2. Tap the **Share** button.
+3. Scroll down and select **Add to Home Screen**.
+4. Enter the application name: Forex Calculator.
+5. Enable **Open as Web App**, if available.
+6. Tap **Add** in the top-right corner.
+7. The application icon will appear on your home screen.
+8. Open Forex Calculator directly from your home screen.
 
-## Contributing
+**Note:** iOS installation requires the live HTTPS web application link. Offline functionality depends on successful service-worker installation and caching.
 
-Contributions are welcome! To contribute:
+## Application Information
 
-1. Fork the repository and create a new feature branch (`git checkout -b feature/your-feature`).
-2. Follow the design tokens in `DESIGN.md` and `tailwind.config.js` when modifying or adding UI components.
-3. Verify your changes across both Light and Dark themes and test edge cases (e.g., zero/negative inputs and small account balances).
-4. Commit your changes with a clear message and open a Pull Request describing what was updated.
+- **Application:** Forex Calculator – Lot Size
+- **Developer:** TRADE WITH RONNN (TWR)
+- **Version:** 1.0.0
+- **Android:** APK Installation
+- **iOS:** PWA Installation
+- **Availability:** Free
+
+## Support & Contact
+
+For technical support, suggestions, or feedback:
+
+**Email:** yashinfra.tech2@gmail.com
 
 ---
 
-## License
+**Powered by TWR – TRADE WITH RONNN**
 
-This project is licensed under the **MIT License**. You are free to use, modify, and distribute this software for personal or commercial purposes, provided that the original copyright and license notice are included.
+*Calculate Smart. Trade Smart.*
