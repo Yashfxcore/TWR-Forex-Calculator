@@ -1,0 +1,19 @@
+{
+  "name": "Forex Calculator: Lot Size",
+  "short_name": "Forex Calc",
+  "description": "Forex, Precious Metals & Crypto position size, Risk %, Break-Even, TP1/TP2, and Auto SL & TP calculator.",
+  "start_url": "./trade_with_ronnn/code.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FBF9F6",
+  "theme_color": "#903F00",
+  "icons": [
+    {
+      "src": "assets/logo.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

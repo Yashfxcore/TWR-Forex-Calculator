@@ -1,0 +1,813 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trading Risk Calculator — Forex Calculator: Lot Size</title>
+  <meta name="theme-color" content="#903F00">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Forex Calculator: Lot Size">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/jpeg" href="../assets/logo.jpg">
+  <link rel="apple-touch-icon" href="../assets/logo.jpg">
+  <link rel="stylesheet" href="../shared/app.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('twr-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-screen w-full flex flex-col items-center justify-center px-gutter-md py-gutter-xl md:px-gutter-xl md:py-section" data-stitch-vh="min-h-screen">
+    <main class="w-full max-w-[880px] flex flex-col gap-gutter-lg">
+
+      <!-- Header -->
+      <header class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <nav class="flex flex-wrap items-center gap-gutter-sm" aria-label="Calculator modes">
+            <a href="../trade_with_ronnn/code.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">calculate</span>
+              <span>Balance-Ratio</span>
+            </a>
+            <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield</span>
+              <span>Risk % Calculator</span>
+            </span>
+            <a href="../auto_sl_tp_calculator/code.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">auto_fix_high</span>
+              <span>Auto SL &amp; TP</span>
+            </a>
+          </nav>
+
+          <div class="flex items-center gap-gutter-xs">
+            <a data-mobile-view-link href="../mobile_preview.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">smartphone</span>
+              <span>Mobile View</span>
+            </a>
+            <button id="theme-toggle" type="button" aria-label="Toggle dark or light theme" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+              <span id="theme-label" data-design-text-token="label-md">Dark</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <img src="../assets/logo.jpg" alt="Forex &amp; Gold Calculator logo" class="w-14 h-14 md:w-16 md:h-16 rounded-md object-cover shadow-sm border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
+          <div class="flex flex-col gap-gutter-xs">
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface tracking-tight text-balance">Trading Risk Calculator</h1>
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">Size every trade around how much of your account you are comfortable risking. Enter your balance, risk percentage, entry price, and trade direction to see your exact lot size, stop loss, and take profit levels.</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Risk Calculator Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface rounded-lg p-gutter-lg md:p-gutter-xl shadow-sm border border-light-outline-variant/40 dark:border-dark-outline-variant/40 w-full flex flex-col gap-gutter-xl">
+        <!-- Validation Alert Banner (hidden when all inputs are valid) -->
+        <div id="error-banner" role="alert" class="hidden rounded-md bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+          <p id="error-banner-text" data-design-text-token="body-md" class="font-body text-body-md">Please enter valid positive values for all required fields.</p>
+        </div>
+
+        <!-- Over-Risk Minimum-Lot Warning Banner (shown when 0.01 lot min forces actual risk > target risk) -->
+        <div id="warning-banner" role="status" class="hidden rounded-md bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm flex items-center gap-gutter-sm border border-light-primary/40 dark:border-dark-primary/40">
+          <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">warning</span>
+          <p id="warning-banner-text" data-design-text-token="body-md" class="font-body text-body-md"></p>
+        </div>
+
+        <!-- Section 1: Account & Risk Setup -->
+        <section class="flex flex-col gap-gutter-md" aria-labelledby="risk-setup-heading">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-label-md">1</span>
+              <h2 id="risk-setup-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Account Balance &amp; Risk Percentage</h2>
+            </div>
+
+            <!-- Quick Risk Presets -->
+            <div class="flex items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Quick risk:</span>
+              <button type="button" data-risk="0.5" class="risk-chip rounded-full bg-light-surface-container-low dark:bg-dark-surface-container hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-gutter-sm py-gutter-xs font-mono text-label-md transition-colors duration-state-change ease-state-change">0.5%</button>
+              <button type="button" data-risk="1" class="risk-chip rounded-full bg-light-surface-container-low dark:bg-dark-surface-container hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-gutter-sm py-gutter-xs font-mono text-label-md transition-colors duration-state-change ease-state-change">1%</button>
+              <button type="button" data-risk="2" class="risk-chip rounded-full bg-light-surface-container-low dark:bg-dark-surface-container hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-gutter-sm py-gutter-xs font-mono text-label-md transition-colors duration-state-change ease-state-change">2%</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <!-- Asset / Pair -->
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Asset / Pair</span>
+              <select id="pair-select" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm min-h-[44px] font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+                <optgroup label="Forex Pairs">
+                  <option value="EUR/USD" selected>EUR/USD — Euro / US Dollar</option>
+                </optgroup>
+              </select>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Instrument you are trading</span>
+            </label>
+
+            <!-- Account Currency -->
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Account Currency</span>
+              <select id="currency-select" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm min-h-[44px] font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change"></select>
+              <span id="currency-rate-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Base deposit currency (USD)</span>
+            </label>
+
+            <!-- Account Balance -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+              <span id="balance-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Account Balance (USD)</span>
+              <div class="relative flex items-center">
+                <span id="currency-symbol" aria-hidden="true" class="absolute left-gutter-md font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none">$</span>
+                <input id="balance-input" type="number" min="1" step="any" value="10000" placeholder="10000" inputmode="decimal" aria-describedby="balance-hint" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container pl-gutter-xl pr-gutter-md py-gutter-sm min-h-[44px] font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              </div>
+              <span id="balance-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Total trading capital</span>
+            </label>
+
+            <!-- Risk Percentage -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Risk Percentage</span>
+              <div class="relative flex items-center">
+                <input id="risk-input" type="number" min="0.1" max="100" step="any" value="1" placeholder="1" inputmode="decimal" aria-describedby="risk-hint" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container pl-gutter-md pr-gutter-xl py-gutter-sm min-h-[44px] font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+                <span aria-hidden="true" class="absolute right-gutter-md font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none">%</span>
+              </div>
+              <span id="risk-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Most traders risk 0.5% to 2% per trade</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Section 2: Entry Price, Direction & Trade Targets -->
+        <section class="flex flex-col gap-gutter-md" aria-labelledby="trade-params-heading">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-label-md">2</span>
+              <h2 id="trade-params-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Entry Price, Direction &amp; Targets</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <!-- Target Input Mode Toggle (By Pips vs By Price) -->
+              <div class="inline-flex rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-xs border border-light-outline-variant/60 dark:border-dark-outline-variant/60" role="group" aria-label="Target input mode">
+                <button id="mode-pips" type="button" aria-pressed="true" class="rounded-sm px-gutter-md py-gutter-xs font-label text-label-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change ease-state-change">By Pips</button>
+                <button id="mode-price" type="button" aria-pressed="false" class="rounded-sm px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">By Price</button>
+              </div>
+
+              <!-- Buy / Sell Direction Toggle -->
+              <div class="inline-flex rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-xs border border-light-outline-variant/60 dark:border-dark-outline-variant/60" role="group" aria-label="Trade direction">
+                <button id="dir-buy" type="button" aria-pressed="true" class="rounded-sm px-gutter-md py-gutter-xs font-label text-label-md bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary transition-colors duration-state-change ease-state-change">Buy (Long)</button>
+                <button id="dir-sell" type="button" aria-pressed="false" class="rounded-sm px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">Sell (Short)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <!-- Entry Price -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Entry Price</span>
+              <input id="entry-input" type="number" min="0" step="any" value="1.0850" placeholder="1.0850" inputmode="decimal" aria-describedby="entry-hint" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm min-h-[44px] font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              <span id="entry-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Current price where you enter the trade</span>
+            </label>
+
+            <!-- Stop Loss Distance (pips) -->
+            <label id="sl-pips-group" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Stop Loss Distance</span>
+              <div class="relative flex items-center">
+                <input id="sl-input" type="number" min="1" step="any" value="50" placeholder="50" inputmode="decimal" aria-describedby="sl-hint" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container pl-gutter-md pr-gutter-xl py-gutter-sm min-h-[44px] font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+                <span aria-hidden="true" class="absolute right-gutter-md font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none">pips</span>
+              </div>
+              <span id="sl-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">How far price can move against you</span>
+            </label>
+
+            <!-- Take Profit Distance (pips) -->
+            <label id="tp-pips-group" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Take Profit Distance</span>
+              <div class="relative flex items-center">
+                <input id="tp-input" type="number" min="1" step="any" value="100" placeholder="100" inputmode="decimal" aria-describedby="tp-hint" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container pl-gutter-md pr-gutter-xl py-gutter-sm min-h-[44px] font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+                <span aria-hidden="true" class="absolute right-gutter-md font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none">pips</span>
+              </div>
+              <span id="tp-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Your target profit distance in pips</span>
+            </label>
+
+            <!-- Stop Loss Price (By Price mode) -->
+            <label id="sl-price-group" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="hidden flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Stop Loss (SL) Price</span>
+              <input id="sl-price-input" type="number" min="0" step="any" value="1.0800" placeholder="1.0800" inputmode="decimal" aria-describedby="sl-price-hint" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm min-h-[44px] font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              <span id="sl-price-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Exact chart price to exit a losing trade</span>
+            </label>
+
+            <!-- Take Profit Price (By Price mode) -->
+            <label id="tp-price-group" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="hidden flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Take Profit (TP) Price</span>
+              <input id="tp-price-input" type="number" min="0" step="any" value="1.0950" placeholder="1.0950" inputmode="decimal" aria-describedby="tp-price-hint" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm min-h-[44px] font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              <span id="tp-price-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Exact chart price to lock in profit</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Section 3: Calculated Outputs -->
+        <section class="flex flex-col gap-gutter-md" aria-labelledby="output-heading" aria-live="polite">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-label-md">3</span>
+              <h2 id="output-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Calculated Position &amp; Price Levels</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span id="active-pair-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant bg-light-surface-container-low dark:bg-dark-surface-container px-gutter-md py-gutter-xs rounded-full">EUR/USD · BUY</span>
+              <span id="risk-dollar-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant bg-light-surface-container-low dark:bg-dark-surface-container px-gutter-md py-gutter-xs rounded-full tabular-nums">Target Risk: $100.00 (1.0%)</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            <!-- Lot Size Output -->
+            <!-- COMPONENT: card-filled -->
+            <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Recommended Lot Size</h3>
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">balance</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <p id="out-lot" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-primary dark:text-dark-primary tabular-nums">0.20</p>
+                <p id="out-lot-explain" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Sized so a 50-pip loss equals $100.00 (1% of your balance).</p>
+              </div>
+            </article>
+
+            <!-- Stop Loss Level Output -->
+            <!-- COMPONENT: card-filled -->
+            <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Stop Loss (SL) Level</h3>
+                <span class="material-symbols-outlined text-title-md text-light-error dark:text-dark-error" aria-hidden="true">shield</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <p id="out-sl-price" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-error dark:text-dark-error tabular-nums">1.0800</p>
+                <p id="out-sl-explain" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">50 pips below entry · Limits loss to $100.00.</p>
+              </div>
+            </article>
+
+            <!-- Take Profit Level Output -->
+            <!-- COMPONENT: card-filled -->
+            <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Take Profit (TP) Level</h3>
+                <span class="material-symbols-outlined text-title-md text-light-secondary dark:text-dark-secondary" aria-hidden="true">trending_up</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <p id="out-tp-price" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-secondary dark:text-dark-secondary tabular-nums">1.0950</p>
+                <p id="out-tp-explain" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">100 pips above entry · Target gain $200.00 (1:2.0).</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Visual SL <-> Entry <-> TP Price Bar -->
+          <div id="price-bar-container" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container px-gutter-md py-gutter-md border border-light-outline-variant/40 dark:border-dark-outline-variant/40"></div>
+
+          <!-- Multiple Take Profits (TP1 / TP2) & Break-Even -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Break-Even (1:1) &amp; Split Targets (TP1 / TP2)</h3>
+            <div id="targets-panel-container"></div>
+          </div>
+        </section>
+
+        <!-- Footer: Market Variance Note & Reset -->
+        <footer class="flex flex-col sm:flex-row items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+            Calculated using standard position-sizing formulas (floored to 0.01 lot increments when ≥ 0.01 lot). Cross-pair &amp; deposit FX rates are estimated; actual fills vary with spreads and slippage.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <button id="save-trade-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-11 rounded bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">bookmark_add</span>
+              <span data-design-text-token="label-lg">Save Trade</span>
+            </button>
+
+            <!-- COMPONENT: button-with-icon -->
+            <button id="reset-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-11 rounded bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+              <span data-design-text-token="label-lg">Reset</span>
+            </button>
+
+            <!-- COMPONENT: button-primary -->
+            <a id="view-breakdown-btn" href="../calculation_results/code.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container dark:hover:bg-dark-primary-container dark:hover:text-dark-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+              <span data-design-text-token="label-lg">View Breakdown</span>
+            </a>
+          </div>
+        </footer>
+
+        <!-- Recent Calculations / Trade Log -->
+        <section class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40" aria-labelledby="history-heading">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">history</span>
+              <h2 id="history-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Recent Trade Log</h2>
+            </div>
+            <button id="clear-history-btn" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_sweep</span>
+              <span>Clear</span>
+            </button>
+          </div>
+          <div id="trade-history-container"></div>
+        </section>
+      </article>
+
+    </main>
+  </div>
+
+  <script src="../shared/calculator-config.js"></script>
+  <script>
+    (function () {
+      const TWR = globalThis.TWR;
+      TWR.initThemeToggle();
+      TWR.registerServiceWorker('../sw.js');
+
+      const pairSelect = document.getElementById('pair-select');
+      const currencySelect = document.getElementById('currency-select');
+      const currencySymbol = document.getElementById('currency-symbol');
+      const currencyRateNote = document.getElementById('currency-rate-note');
+      const balanceLabel = document.getElementById('balance-label');
+      const balanceInput = document.getElementById('balance-input');
+      const riskInput = document.getElementById('risk-input');
+      const entryInput = document.getElementById('entry-input');
+      const slInput = document.getElementById('sl-input');
+      const tpInput = document.getElementById('tp-input');
+      const slPriceInput = document.getElementById('sl-price-input');
+      const tpPriceInput = document.getElementById('tp-price-input');
+      const slPipsGroup = document.getElementById('sl-pips-group');
+      const tpPipsGroup = document.getElementById('tp-pips-group');
+      const slPriceGroup = document.getElementById('sl-price-group');
+      const tpPriceGroup = document.getElementById('tp-price-group');
+      const modePipsBtn = document.getElementById('mode-pips');
+      const modePriceBtn = document.getElementById('mode-price');
+      const dirBuyBtn = document.getElementById('dir-buy');
+      const dirSellBtn = document.getElementById('dir-sell');
+      const saveTradeBtn = document.getElementById('save-trade-btn');
+      const clearHistoryBtn = document.getElementById('clear-history-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const viewBreakdownBtn = document.getElementById('view-breakdown-btn');
+
+      const errorBanner = document.getElementById('error-banner');
+      const errorBannerText = document.getElementById('error-banner-text');
+      const warningBanner = document.getElementById('warning-banner');
+      const warningBannerText = document.getElementById('warning-banner-text');
+      const activePairBadge = document.getElementById('active-pair-badge');
+      const riskDollarBadge = document.getElementById('risk-dollar-badge');
+      const outLot = document.getElementById('out-lot');
+      const outLotExplain = document.getElementById('out-lot-explain');
+      const outSlPrice = document.getElementById('out-sl-price');
+      const outSlExplain = document.getElementById('out-sl-explain');
+      const outTpPrice = document.getElementById('out-tp-price');
+      const outTpExplain = document.getElementById('out-tp-explain');
+      const priceBarContainer = document.getElementById('price-bar-container');
+      const targetsPanelContainer = document.getElementById('targets-panel-container');
+      const tradeHistoryContainer = document.getElementById('trade-history-container');
+
+      let direction = 'buy';
+      let targetMode = 'pips';
+      let lastResult = null;
+
+      TWR.populatePairSelect(pairSelect, 'EUR/USD');
+      TWR.populateCurrencySelect(currencySelect, TWR.getSavedCurrency());
+
+      function syncCurrencyUI() {
+        const ccy = TWR.getCurrencyMeta(currencySelect.value);
+        currencySymbol.textContent = ccy.symbol.trim();
+        balanceLabel.textContent = 'Account Balance (' + ccy.code + ')';
+        currencyRateNote.textContent =
+          ccy.code === 'USD'
+            ? 'Base deposit currency (USD)'
+            : 'Est. conversion: 1 USD = ' + ccy.rateFromUsd + ' ' + ccy.code;
+      }
+
+      function setDefaultPricesForInstrument(meta) {
+        const entryVal = parseFloat(meta.sampleEntry);
+        const sign = direction === 'sell' ? -1 : 1;
+        const slDefault = Math.max(meta.pipSize, entryVal - sign * 50 * meta.pipSize);
+        const tpDefault = Math.max(meta.pipSize, entryVal + sign * 100 * meta.pipSize);
+        slPriceInput.value = slDefault.toFixed(meta.decimals);
+        slPriceInput.placeholder = slDefault.toFixed(meta.decimals);
+        tpPriceInput.value = tpDefault.toFixed(meta.decimals);
+        tpPriceInput.placeholder = tpDefault.toFixed(meta.decimals);
+      }
+
+      function applyQueryParams() {
+        const qs = new URLSearchParams(window.location.search);
+        const qPair = qs.get('pair');
+        const qCcy = qs.get('acctCcy');
+        const qBalance = qs.get('balance') || qs.get('account');
+        const qRisk = qs.get('risk');
+        const qEntry = qs.get('entry');
+        const qSl = qs.get('sl');
+        const qTp = qs.get('tp');
+        const qSlPrice = qs.get('slPrice');
+        const qTpPrice = qs.get('tpPrice');
+        const qDir = qs.get('dir');
+        const qTargetMode = qs.get('targetMode');
+
+        if (qCcy && TWR.ACCOUNT_CURRENCIES[qCcy]) {
+          currencySelect.value = TWR.saveCurrency(qCcy);
+        }
+        if (qDir === 'sell' || qDir === 'buy') direction = qDir;
+        if (qTargetMode === 'price' || qTargetMode === 'pips') targetMode = qTargetMode;
+
+        if (qPair && TWR.INSTRUMENTS[qPair]) {
+          pairSelect.value = qPair;
+          const meta = TWR.getInstrument(qPair);
+          entryInput.placeholder = meta.sampleEntry;
+          if (!qEntry) entryInput.value = meta.sampleEntry;
+          setDefaultPricesForInstrument(meta);
+        }
+        if (qBalance !== null && qBalance !== '') balanceInput.value = qBalance;
+        if (qRisk !== null && qRisk !== '') riskInput.value = qRisk;
+        if (qEntry !== null && qEntry !== '') entryInput.value = qEntry;
+        if (qSl !== null && qSl !== '') slInput.value = qSl;
+        if (qTp !== null && qTp !== '') tpInput.value = qTp;
+
+        const meta = TWR.getInstrument(pairSelect.value || 'EUR/USD');
+        if (qSlPrice !== null && qSlPrice !== '') {
+          slPriceInput.value = qSlPrice;
+        } else if (qEntry && qSl) {
+          const entryVal = parseFloat(qEntry);
+          const slPipsVal = parseFloat(qSl);
+          const sign = direction === 'sell' ? -1 : 1;
+          if (isFinite(entryVal) && isFinite(slPipsVal)) {
+            slPriceInput.value = (entryVal - sign * slPipsVal * meta.pipSize).toFixed(meta.decimals);
+          }
+        }
+        if (qTpPrice !== null && qTpPrice !== '') {
+          tpPriceInput.value = qTpPrice;
+        } else if (qEntry && qTp) {
+          const entryVal = parseFloat(qEntry);
+          const tpPipsVal = parseFloat(qTp);
+          const sign = direction === 'sell' ? -1 : 1;
+          if (isFinite(entryVal) && isFinite(tpPipsVal)) {
+            tpPriceInput.value = (entryVal + sign * tpPipsVal * meta.pipSize).toFixed(meta.decimals);
+          }
+        }
+      }
+
+      function syncTargetModeUI() {
+        const isPrice = targetMode === 'price';
+        modePipsBtn.setAttribute('aria-pressed', !isPrice ? 'true' : 'false');
+        modePriceBtn.setAttribute('aria-pressed', isPrice ? 'true' : 'false');
+
+        const activeClasses = ['bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary'];
+        const inactiveClasses = ['text-light-on-surface-variant', 'dark:text-dark-on-surface-variant'];
+
+        if (isPrice) {
+          modePriceBtn.classList.add(...activeClasses);
+          modePriceBtn.classList.remove(...inactiveClasses);
+          modePipsBtn.classList.remove(...activeClasses);
+          modePipsBtn.classList.add(...inactiveClasses);
+          slPipsGroup.classList.add('hidden');
+          tpPipsGroup.classList.add('hidden');
+          slPriceGroup.classList.remove('hidden');
+          tpPriceGroup.classList.remove('hidden');
+        } else {
+          modePipsBtn.classList.add(...activeClasses);
+          modePipsBtn.classList.remove(...inactiveClasses);
+          modePriceBtn.classList.remove(...activeClasses);
+          modePriceBtn.classList.add(...inactiveClasses);
+          slPriceGroup.classList.add('hidden');
+          tpPriceGroup.classList.add('hidden');
+          slPipsGroup.classList.remove('hidden');
+          tpPipsGroup.classList.remove('hidden');
+        }
+      }
+
+      function setTargetMode(mode) {
+        const nextMode = mode === 'price' ? 'price' : 'pips';
+        if (nextMode === targetMode) return;
+
+        const meta = TWR.getInstrument(pairSelect.value || 'EUR/USD');
+        const entryVal = parseFloat(entryInput.value);
+        const sign = direction === 'sell' ? -1 : 1;
+
+        if (nextMode === 'price' && isFinite(entryVal) && entryVal > 0) {
+          const slPipsVal = parseFloat(slInput.value);
+          const tpPipsVal = parseFloat(tpInput.value);
+          if (isFinite(slPipsVal) && slPipsVal > 0) {
+            const convertedSl = entryVal - sign * slPipsVal * meta.pipSize;
+            if (convertedSl > 0) slPriceInput.value = convertedSl.toFixed(meta.decimals);
+          }
+          if (isFinite(tpPipsVal) && tpPipsVal > 0) {
+            const convertedTp = entryVal + sign * tpPipsVal * meta.pipSize;
+            if (convertedTp > 0) tpPriceInput.value = convertedTp.toFixed(meta.decimals);
+          }
+        } else if (nextMode === 'pips' && isFinite(entryVal) && entryVal > 0) {
+          const slPriceVal = parseFloat(slPriceInput.value);
+          const tpPriceVal = parseFloat(tpPriceInput.value);
+          if (isFinite(slPriceVal) && slPriceVal > 0 && slPriceVal !== entryVal) {
+            slInput.value = TWR.formatPips(Math.abs(entryVal - slPriceVal) / meta.pipSize);
+          }
+          if (isFinite(tpPriceVal) && tpPriceVal > 0 && tpPriceVal !== entryVal) {
+            tpInput.value = TWR.formatPips(Math.abs(tpPriceVal - entryVal) / meta.pipSize);
+          }
+        }
+
+        targetMode = nextMode;
+        syncTargetModeUI();
+        calculate();
+      }
+
+      function syncDirectionButtons() {
+        const isBuy = direction === 'buy';
+        dirBuyBtn.setAttribute('aria-pressed', isBuy ? 'true' : 'false');
+        dirSellBtn.setAttribute('aria-pressed', !isBuy ? 'true' : 'false');
+
+        const buyActive = ['bg-light-secondary', 'dark:bg-dark-secondary', 'text-light-on-secondary', 'dark:text-dark-on-secondary'];
+        const sellActive = ['bg-light-error', 'dark:bg-dark-error', 'text-light-on-error', 'dark:text-dark-on-error'];
+        const inactive = ['text-light-on-surface-variant', 'dark:text-dark-on-surface-variant'];
+
+        if (isBuy) {
+          dirBuyBtn.classList.add(...buyActive);
+          dirBuyBtn.classList.remove(...inactive);
+          dirSellBtn.classList.remove(...sellActive);
+          dirSellBtn.classList.add(...inactive);
+        } else {
+          dirSellBtn.classList.add(...sellActive);
+          dirSellBtn.classList.remove(...inactive);
+          dirBuyBtn.classList.remove(...buyActive);
+          dirBuyBtn.classList.add(...inactive);
+        }
+      }
+
+      function setDirection(dir) {
+        direction = dir === 'sell' ? 'sell' : 'buy';
+        syncDirectionButtons();
+        calculate();
+      }
+
+      function showError(msg) {
+        lastResult = null;
+        errorBannerText.textContent = msg;
+        errorBanner.classList.remove('hidden');
+        warningBanner.classList.add('hidden');
+        riskDollarBadge.textContent = 'Target Risk: —';
+        outLot.textContent = '—';
+        outLotExplain.textContent = 'Enter valid inputs above to calculate lot size.';
+        outSlPrice.textContent = '—';
+        outSlExplain.textContent = 'Stop Loss level unavailable.';
+        outTpPrice.textContent = '—';
+        outTpExplain.textContent = 'Take Profit level unavailable.';
+        TWR.renderPriceBar(priceBarContainer, null);
+        TWR.renderTargetsPanel(targetsPanelContainer, null);
+        viewBreakdownBtn.setAttribute('aria-disabled', 'true');
+        viewBreakdownBtn.classList.add('opacity-50', 'pointer-events-none');
+      }
+
+      function loadHistoryItem(item) {
+        if (item.mode === 'balance') {
+          window.location.href =
+            '../trade_with_ronnn/code.html?' +
+            TWR.buildQueryString({
+              targetMode: item.targetMode || 'pips',
+              pair: item.pair,
+              acctCcy: item.acctCcy,
+              account: item.account,
+              entry: item.entry,
+              sl: item.slPips,
+              tp: item.tpPips,
+              slPrice: item.slPrice,
+              tpPrice: item.tpPrice,
+              dir: item.dir
+            });
+          return;
+        }
+        if (item.mode === 'auto') {
+          window.location.href =
+            '../auto_sl_tp_calculator/code.html?' +
+            TWR.buildQueryString({
+              pair: item.pair,
+              acctCcy: item.acctCcy,
+              balance: item.account,
+              risk: item.riskPct,
+              rr: item.rrRatio,
+              entry: item.entry,
+              dir: item.dir
+            });
+          return;
+        }
+
+        currencySelect.value = TWR.saveCurrency(item.acctCcy);
+        syncCurrencyUI();
+        pairSelect.value = item.pair;
+        balanceInput.value = item.account;
+        riskInput.value = item.riskPct;
+        entryInput.value = item.entry;
+        slInput.value = item.slPips;
+        tpInput.value = item.tpPips;
+        slPriceInput.value = item.slPrice;
+        tpPriceInput.value = item.tpPrice;
+        direction = item.dir === 'sell' ? 'sell' : 'buy';
+        targetMode = item.targetMode === 'price' ? 'price' : 'pips';
+        syncTargetModeUI();
+        syncDirectionButtons();
+        calculate();
+      }
+
+      function refreshHistory() {
+        TWR.renderTradeHistory(tradeHistoryContainer, loadHistoryItem);
+      }
+
+      function calculate() {
+        const pair = pairSelect.value || 'EUR/USD';
+        const acctCcy = currencySelect.value || 'USD';
+        const balance = parseFloat(balanceInput.value);
+        const riskPct = parseFloat(riskInput.value);
+        const entry = parseFloat(entryInput.value);
+        const slPips = parseFloat(slInput.value);
+        const tpPips = parseFloat(tpInput.value);
+        const slPriceVal = parseFloat(slPriceInput.value);
+        const tpPriceVal = parseFloat(tpPriceInput.value);
+
+        activePairBadge.textContent = pair + ' · ' + direction.toUpperCase() + ' · ' + acctCcy;
+
+        const res = targetMode === 'price'
+          ? TWR.calculateRiskPositionByPrice({
+              pair: pair,
+              acctCcy: acctCcy,
+              balance: balance,
+              riskPct: riskPct,
+              entry: entry,
+              slPrice: slPriceVal,
+              tpPrice: tpPriceVal,
+              dir: direction
+            })
+          : TWR.calculateRiskPosition({
+              pair: pair,
+              acctCcy: acctCcy,
+              balance: balance,
+              riskPct: riskPct,
+              entry: entry,
+              slPips: slPips,
+              tpPips: tpPips,
+              dir: direction
+            });
+
+        if (res.error) {
+          return showError(res.error);
+        }
+
+        lastResult = res;
+        errorBanner.classList.add('hidden');
+        viewBreakdownBtn.removeAttribute('aria-disabled');
+        viewBreakdownBtn.classList.remove('opacity-50', 'pointer-events-none');
+
+        const targetRiskLabel = Number(res.targetRiskPct.toFixed(2)) + '%';
+        const actualRiskLabel = res.riskPct.toFixed(2) + '%';
+
+        if (res.minLotClamped) {
+          warningBannerText.textContent =
+            'Minimum lot size is 0.01 (' +
+            TWR.formatUnits(res.lots, res.meta) +
+            '). Actual SL risk is ' +
+            TWR.formatMoney(res.riskUsd, res.acctCcy) +
+            ' (' +
+            actualRiskLabel +
+            '), exceeding your ' +
+            targetRiskLabel +
+            ' target (' +
+            TWR.formatMoney(res.targetRiskUsd, res.acctCcy) +
+            ').';
+          warningBanner.classList.remove('hidden');
+        } else {
+          warningBanner.classList.add('hidden');
+        }
+
+        riskDollarBadge.textContent =
+          'Target Risk: ' + TWR.formatMoney(res.targetRiskUsd, res.acctCcy) + ' (' + targetRiskLabel + ')';
+
+        const slPipsLabel = TWR.formatPips(res.slPips);
+        const tpPipsLabel = TWR.formatPips(res.tpPips);
+        const rrStr = TWR.formatRR(res.tpPips, res.slPips);
+
+        outLot.textContent = TWR.formatLots(res.lots);
+        outLotExplain.textContent =
+          TWR.formatUnits(res.lots, res.meta) +
+          ' · A ' +
+          slPipsLabel +
+          '-pip loss risks ' +
+          TWR.formatMoney(res.riskUsd, res.acctCcy) +
+          ' (' +
+          actualRiskLabel +
+          ' of balance).';
+
+        const slDirWord = direction === 'buy' ? 'below' : 'above';
+        const tpDirWord = direction === 'buy' ? 'above' : 'below';
+
+        outSlPrice.textContent = res.slPrice.toFixed(res.meta.decimals);
+        outSlExplain.textContent =
+          slPipsLabel +
+          ' pips ' +
+          slDirWord +
+          ' entry · Limits loss to ' +
+          TWR.formatMoney(res.riskUsd, res.acctCcy) +
+          ' (' +
+          actualRiskLabel +
+          ').';
+
+        outTpPrice.textContent = res.tpPrice.toFixed(res.meta.decimals);
+        outTpExplain.textContent =
+          tpPipsLabel +
+          ' pips ' +
+          tpDirWord +
+          ' entry · Target gain ' +
+          TWR.formatMoney(res.rewardUsd, res.acctCcy) +
+          ' (1:' +
+          rrStr +
+          ').';
+
+        TWR.renderPriceBar(priceBarContainer, res);
+        TWR.renderTargetsPanel(targetsPanelContainer, res);
+
+        const query = TWR.buildQueryString({
+          mode: 'risk',
+          targetMode: targetMode,
+          acctCcy: res.acctCcy,
+          pair: res.pair,
+          account: res.account,
+          risk: res.targetRiskPct,
+          entry: res.entry,
+          sl: Number(res.slPips.toFixed(2)),
+          tp: Number(res.tpPips.toFixed(2)),
+          slPrice: targetMode === 'price' ? res.slPrice : undefined,
+          tpPrice: targetMode === 'price' ? res.tpPrice : undefined,
+          dir: res.dir
+        });
+        viewBreakdownBtn.href = '../calculation_results/code.html?' + query;
+      }
+
+      currencySelect.addEventListener('change', function () {
+        TWR.saveCurrency(currencySelect.value);
+        syncCurrencyUI();
+        calculate();
+      });
+
+      pairSelect.addEventListener('change', function () {
+        const meta = TWR.getInstrument(pairSelect.value);
+        entryInput.value = meta.sampleEntry;
+        entryInput.placeholder = meta.sampleEntry;
+        setDefaultPricesForInstrument(meta);
+        calculate();
+      });
+
+      document.querySelectorAll('.risk-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          riskInput.value = chip.getAttribute('data-risk');
+          calculate();
+        });
+      });
+
+      modePipsBtn.addEventListener('click', function () { setTargetMode('pips'); });
+      modePriceBtn.addEventListener('click', function () { setTargetMode('price'); });
+      dirBuyBtn.addEventListener('click', function () { setDirection('buy'); });
+      dirSellBtn.addEventListener('click', function () { setDirection('sell'); });
+
+      [balanceInput, riskInput, entryInput, slInput, tpInput, slPriceInput, tpPriceInput].forEach(function (el) {
+        el.addEventListener('input', calculate);
+      });
+
+      saveTradeBtn.addEventListener('click', function () {
+        if (!lastResult) return;
+        TWR.saveTradeToHistory(lastResult);
+        refreshHistory();
+      });
+
+      viewBreakdownBtn.addEventListener('click', function () {
+        if (lastResult) {
+          TWR.saveTradeToHistory(lastResult);
+        }
+      });
+
+      clearHistoryBtn.addEventListener('click', function () {
+        TWR.clearTradeHistory();
+        refreshHistory();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        pairSelect.value = 'EUR/USD';
+        balanceInput.value = '10000';
+        riskInput.value = '1';
+        entryInput.value = '1.0850';
+        entryInput.placeholder = '1.0850';
+        slInput.value = '50';
+        tpInput.value = '100';
+        slPriceInput.value = '1.0800';
+        tpPriceInput.value = '1.0950';
+        direction = 'buy';
+        syncTargetModeUI();
+        syncDirectionButtons();
+        calculate();
+      });
+
+      applyQueryParams();
+      syncCurrencyUI();
+      syncTargetModeUI();
+      syncDirectionButtons();
+      calculate();
+      refreshHistory();
+    })();
+  </script>
+
+
+</body></html>

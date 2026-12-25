@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile App Preview — Forex Calculator: Lot Size</title>
+  <meta name="theme-color" content="#903F00">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Forex Calculator: Lot Size">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+  <link rel="apple-touch-icon" href="assets/logo.jpg">
+  <link rel="stylesheet" href="shared/app.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('twr-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-sans antialiased">
+  <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col lg:flex-row items-center lg:items-start justify-center gap-8">
+
+    <!-- Left Sidebar: App Icon, Controls & Screen Switcher -->
+    <aside class="w-full max-w-md flex flex-col gap-5">
+      <div class="flex items-center justify-between gap-3">
+        <a href="trade_with_ronnn/code.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-light-primary dark:text-dark-primary hover:underline">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+          <span>Desktop View</span>
+        </a>
+
+        <button id="theme-toggle" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-3 py-1.5 text-xs font-semibold">
+          <span id="theme-icon" class="material-symbols-outlined text-base" aria-hidden="true">dark_mode</span>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+
+      <!-- Mobile App Identity Card -->
+      <div class="rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 p-5 shadow-sm flex items-center gap-4">
+        <img src="assets/logo.jpg" alt="Forex Calculator: Lot Size icon" class="w-16 h-16 rounded-2xl object-cover shadow-md border border-black/10 shrink-0">
+        <div class="flex flex-col gap-1 min-w-0">
+          <h1 class="text-xl font-bold tracking-tight">Forex Calculator: Lot Size</h1>
+          <p class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">Interactive mobile app preview · All calculators work live inside the phone frame.</p>
+        </div>
+      </div>
+
+      <!-- Home Screen Icon Mockup -->
+      <div class="rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 p-5 shadow-sm flex flex-col gap-3">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">Home Screen App Icon Preview</h2>
+        <div class="rounded-xl bg-gradient-to-br from-[#23211E] to-[#111110] p-5 flex items-center justify-center gap-8">
+          <div class="flex flex-col items-center gap-1.5 w-20">
+            <img src="assets/logo.jpg" alt="App icon" class="w-14 h-14 rounded-[14px] object-cover shadow-lg ring-1 ring-white/15">
+            <span class="text-[11px] font-medium text-white text-center leading-tight line-clamp-2">Forex Calculator: Lot Size</span>
+          </div>
+          <div class="flex flex-col gap-1 text-xs text-white/80">
+            <span class="font-semibold text-white">App Name:</span>
+            <span class="font-mono text-[11px] text-[#FFB68E]">Forex Calculator: Lot Size</span>
+            <span class="text-[11px] text-white/60">26 Pairs · Metals · Crypto</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Device Viewport Selector -->
+      <div class="rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 p-5 shadow-sm flex flex-col gap-3">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">Device Size</h2>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-width="360" data-height="760" class="device-btn rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-2 py-2 text-xs font-semibold text-center">Android<br><span class="font-mono text-[10px] opacity-75">360×760</span></button>
+          <button type="button" data-width="390" data-height="800" class="device-btn rounded-lg border border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary text-white dark:text-[#532200] px-2 py-2 text-xs font-semibold text-center">iPhone<br><span class="font-mono text-[10px] opacity-85">390×800</span></button>
+          <button type="button" data-width="430" data-height="840" class="device-btn rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-2 py-2 text-xs font-semibold text-center">Pro Max<br><span class="font-mono text-[10px] opacity-75">430×840</span></button>
+        </div>
+      </div>
+
+      <!-- Screen Switcher -->
+      <div class="rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 p-5 shadow-sm flex flex-col gap-3">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">Jump to Screen</h2>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-screen="trade_with_ronnn/code.html" class="screen-btn rounded-lg border border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary text-white dark:text-[#532200] px-3 py-2 text-xs font-semibold text-left">Balance-Ratio</button>
+          <button type="button" data-screen="trading_risk_calculator/code.html" class="screen-btn rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-3 py-2 text-xs font-semibold text-left">Risk % Calculator</button>
+          <button type="button" data-screen="auto_sl_tp_calculator/code.html" class="screen-btn rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-3 py-2 text-xs font-semibold text-left">Auto SL &amp; TP</button>
+          <button type="button" data-screen="calculation_results/code.html" class="screen-btn rounded-lg border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-3 py-2 text-xs font-semibold text-left">Breakdown Results</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right: Interactive Phone Frame -->
+    <div class="flex flex-col items-center">
+      <div id="phone-shell" class="relative rounded-[44px] bg-[#171717] p-[12px] shadow-2xl ring-1 ring-black/20 dark:ring-white/15 transition-all duration-200" style="width: 414px;">
+        <!-- Speaker / Notch -->
+        <div class="mx-auto mb-2 h-5 w-28 rounded-full bg-black flex items-center justify-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#2b2b2b]"></span>
+          <span class="w-10 h-1.5 rounded-full bg-[#2b2b2b]"></span>
+        </div>
+
+        <!-- Mobile Screen Container -->
+        <div class="rounded-[30px] overflow-hidden bg-light-surface dark:bg-dark-surface flex flex-col">
+          <!-- App Top Bar inside Mobile Frame -->
+          <div class="flex items-center justify-between px-4 py-2 bg-light-surface-container-lowest dark:bg-dark-surface-container border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+            <div class="flex items-center gap-2 min-w-0">
+              <img src="assets/logo.jpg" alt="Logo" class="w-6 h-6 rounded-md object-cover shrink-0">
+              <span class="text-xs font-bold truncate">Forex Calculator: Lot Size</span>
+            </div>
+            <span class="font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">9:41</span>
+          </div>
+
+          <iframe id="mobile-frame" src="trade_with_ronnn/code.html" title="Mobile application preview" class="w-full border-0 bg-light-surface dark:bg-dark-surface" style="height: 700px;"></iframe>
+
+          <!-- Native-Style Bottom Tab Bar -->
+          <nav class="grid grid-cols-4 border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-lowest dark:bg-dark-surface-container px-1 py-1.5" aria-label="Mobile bottom navigation">
+            <button type="button" data-screen="trade_with_ronnn/code.html" class="tab-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">calculate</span>
+              <span>Balance</span>
+            </button>
+            <button type="button" data-screen="trading_risk_calculator/code.html" class="tab-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">shield</span>
+              <span>Risk %</span>
+            </button>
+            <button type="button" data-screen="auto_sl_tp_calculator/code.html" class="tab-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">auto_fix_high</span>
+              <span>Auto SL/TP</span>
+            </button>
+            <button type="button" data-screen="calculation_results/code.html" class="tab-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">analytics</span>
+              <span>Results</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Home Indicator -->
+        <div class="mx-auto mt-2.5 h-1 w-28 rounded-full bg-white/35"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="shared/calculator-config.js"></script>
+  <script>
+    (function () {
+      const TWR = globalThis.TWR;
+      TWR.initThemeToggle();
+      TWR.registerServiceWorker('./sw.js');
+
+      const frame = document.getElementById('mobile-frame');
+      const shell = document.getElementById('phone-shell');
+      const themeToggle = document.getElementById('theme-toggle');
+      const deviceButtons = document.querySelectorAll('.device-btn');
+      const screenButtons = document.querySelectorAll('.screen-btn');
+      const tabButtons = document.querySelectorAll('.tab-btn');
+
+      themeToggle.addEventListener('click', function () {
+        if (frame && frame.contentWindow) {
+          frame.contentWindow.location.reload();
+        }
+      });
+
+      function setActiveScreen(src) {
+        frame.src = src;
+
+        screenButtons.forEach(function (btn) {
+          const match = btn.getAttribute('data-screen') === src;
+          btn.classList.toggle('bg-light-primary', match);
+          btn.classList.toggle('dark:bg-dark-primary', match);
+          btn.classList.toggle('text-white', match);
+          btn.classList.toggle('dark:text-[#532200]', match);
+          btn.classList.toggle('border-light-primary', match);
+          btn.classList.toggle('dark:border-dark-primary', match);
+        });
+
+        tabButtons.forEach(function (btn) {
+          const match = btn.getAttribute('data-screen') === src;
+          btn.classList.toggle('text-light-primary', match);
+          btn.classList.toggle('dark:text-dark-primary', match);
+          btn.classList.toggle('font-semibold', match);
+          btn.classList.toggle('text-light-on-surface-variant', !match);
+          btn.classList.toggle('dark:text-dark-on-surface-variant', !match);
+        });
+      }
+
+      screenButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setActiveScreen(btn.getAttribute('data-screen'));
+        });
+      });
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setActiveScreen(btn.getAttribute('data-screen'));
+        });
+      });
+
+      deviceButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const w = parseInt(btn.getAttribute('data-width'), 10);
+          const h = parseInt(btn.getAttribute('data-height'), 10);
+          shell.style.width = (w + 24) + 'px';
+          frame.style.height = (h - 100) + 'px';
+
+          deviceButtons.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('dark:bg-dark-primary', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('dark:text-[#532200]', active);
+            b.classList.toggle('border-light-primary', active);
+            b.classList.toggle('dark:border-dark-primary', active);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
